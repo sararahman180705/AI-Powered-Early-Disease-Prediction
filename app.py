@@ -328,7 +328,6 @@ def make_prediction(disease, input_data):
     try:
 
         model = models[disease]
-
         input_df = pd.DataFrame([input_data])
 
         if hasattr(model, "feature_names_in_"):
@@ -401,9 +400,6 @@ def make_prediction(disease, input_data):
 # =====================================================
 
 if st.session_state.page == "Home":
-
-    # FIXED HOMEPAGE HERO SECTION
-    # HTML is written without indentation so it renders correctly.
 
     st.markdown(
         '<div class="hero-container">'
@@ -677,52 +673,97 @@ elif st.session_state.page == "Assessment":
         navigate("Disease Prediction")
         st.rerun()
 
+    st.warning(
+        "Important: These assessments require clinical measurements. "
+        "Some values can only be obtained from laboratory reports or "
+        "medical examinations. The displayed starting values are "
+        "examples, not your personal medical results. Do not submit "
+        "example values as if they were your actual measurements."
+    )
+
+    st.caption(
+        "If you do not know a medical measurement, check your medical "
+        "report or ask a healthcare professional. Do not guess."
+    )
+
     # ---------------------------------------------
     # DIABETES
     # ---------------------------------------------
 
     if disease == "Diabetes":
 
+        st.subheader("Diabetes Risk Assessment")
+
+        st.caption(
+            "This assessment uses personal and metabolic measurements. "
+            "Some values, such as glucose and insulin, require blood tests."
+        )
+
         with st.form("diabetes_form"):
 
-            st.subheader("Patient Clinical Information")
+            st.markdown("#### 1. Personal Information")
 
             col1, col2 = st.columns(2)
 
             with col1:
-
                 pregnancies = st.number_input(
-                    "Pregnancies", 0, 20, 1
-                )
-
-                glucose = st.number_input(
-                    "Glucose", 0.0, 300.0, 120.0
-                )
-
-                blood_pressure = st.number_input(
-                    "Blood Pressure", 0.0, 200.0, 70.0
-                )
-
-                skin_thickness = st.number_input(
-                    "Skin Thickness", 0.0, 100.0, 20.0
-                )
-
-            with col2:
-
-                insulin = st.number_input(
-                    "Insulin", 0.0, 900.0, 80.0
-                )
-
-                bmi = st.number_input(
-                    "BMI", 0.0, 80.0, 25.0
-                )
-
-                dpf = st.number_input(
-                    "Diabetes Pedigree Function", 0.0, 3.0, 0.5
+                    "Number of Pregnancies",
+                    0, 20, 1,
+                    help="Number of times the patient has been pregnant."
                 )
 
                 age = st.number_input(
-                    "Age", 1, 120, 30
+                    "Age (years)",
+                    1, 120, 30
+                )
+
+            with col2:
+                bmi = st.number_input(
+                    "Body Mass Index (BMI)",
+                    0.0, 80.0, 25.0,
+                    help="BMI is calculated from height and weight. "
+                         "Use a known BMI value if available."
+                )
+
+                dpf = st.number_input(
+                    "Diabetes Pedigree Function",
+                    0.0, 3.0, 0.5,
+                    help="A dataset-derived measure related to family "
+                         "history of diabetes. This is not usually a "
+                         "standard personal medical measurement."
+                )
+
+            st.divider()
+            st.markdown("#### 2. Blood Test and Clinical Measurements")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                glucose = st.number_input(
+                    "Glucose (mg/dL)",
+                    0.0, 300.0, 120.0,
+                    help="Blood glucose measurement. Check your blood "
+                         "test report for the relevant value."
+                )
+
+                blood_pressure = st.number_input(
+                    "Diastolic Blood Pressure (mmHg)",
+                    0.0, 200.0, 70.0,
+                    help="The lower number in a blood pressure reading."
+                )
+
+            with col2:
+                skin_thickness = st.number_input(
+                    "Skin Thickness (mm)",
+                    0.0, 100.0, 20.0,
+                    help="Triceps skinfold thickness. Usually measured "
+                         "during a clinical assessment."
+                )
+
+                insulin = st.number_input(
+                    "Insulin (mu U/mL)",
+                    0.0, 900.0, 80.0,
+                    help="Blood insulin measurement from a laboratory test."
                 )
 
             submit = st.form_submit_button(
@@ -759,64 +800,127 @@ elif st.session_state.page == "Assessment":
 
     elif disease == "Heart Disease":
 
+        st.subheader("Heart Disease Risk Assessment")
+
+        st.caption(
+            "Some heart-related measurements require a medical "
+            "examination, blood test or ECG. Do not guess these values."
+        )
+
         with st.form("heart_form"):
 
-            st.subheader("Cardiovascular Information")
+            st.markdown("#### 1. Personal Information")
 
             col1, col2 = st.columns(2)
 
             with col1:
-
-                age = st.number_input("Age", 1, 120, 50)
-
-                sex = st.selectbox(
-                    "Sex", ["Male", "Female"]
-                )
-
-                cp = st.selectbox(
-                    "Chest Pain Type", [0, 1, 2, 3]
-                )
-
-                trestbps = st.number_input(
-                    "Resting Blood Pressure", 50, 250, 120
-                )
-
-                chol = st.number_input(
-                    "Cholesterol", 50, 700, 200
-                )
-
-                fbs = st.selectbox(
-                    "Fasting Blood Sugar above 120", [0, 1]
-                )
-
-                restecg = st.selectbox(
-                    "Resting ECG", [0, 1, 2]
+                age = st.number_input(
+                    "Age (years)", 1, 120, 50
                 )
 
             with col2:
+                sex = st.selectbox(
+                    "Sex",
+                    ["Male", "Female"],
+                    help="Select the category used by the training dataset."
+                )
 
+            st.divider()
+            st.markdown("#### 2. Blood Pressure and Blood Test Results")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                trestbps = st.number_input(
+                    "Resting Blood Pressure (mmHg)",
+                    50, 250, 120,
+                    help="Blood pressure measured while resting."
+                )
+
+                chol = st.number_input(
+                    "Serum Cholesterol (mg/dL)",
+                    50, 700, 200,
+                    help="Total serum cholesterol from a blood test."
+                )
+
+                fbs = st.selectbox(
+                    "Fasting Blood Sugar Above 120 mg/dL",
+                    [0, 1],
+                    format_func=lambda x: (
+                        "No" if x == 0 else "Yes"
+                    ),
+                    help="This indicates whether fasting blood sugar "
+                         "is above the specified threshold."
+                )
+
+            with col2:
+                cp = st.selectbox(
+                    "Chest Pain Type",
+                    [0, 1, 2, 3],
+                    help="Dataset categories: 0 = typical angina, "
+                         "1 = atypical angina, 2 = non-anginal pain, "
+                         "3 = asymptomatic. This classification should "
+                         "be obtained from clinical information."
+                )
+
+                restecg = st.selectbox(
+                    "Resting ECG Result",
+                    [0, 1, 2],
+                    help="Resting electrocardiogram category from a "
+                         "medical examination."
+                )
+
+            st.divider()
+            st.markdown("#### 3. Exercise and Cardiac Measurements")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
                 thalach = st.number_input(
-                    "Maximum Heart Rate", 50, 250, 150
+                    "Maximum Heart Rate (bpm)",
+                    50, 250, 150,
+                    help="Maximum heart rate recorded during the "
+                         "relevant cardiac test."
                 )
 
                 exang = st.selectbox(
-                    "Exercise Induced Angina", [0, 1]
+                    "Exercise-Induced Angina",
+                    [0, 1],
+                    format_func=lambda x: (
+                        "No" if x == 0 else "Yes"
+                    ),
+                    help="Whether exercise caused angina, as recorded "
+                         "during a clinical assessment."
                 )
 
                 oldpeak = st.number_input(
-                    "Oldpeak", 0.0, 10.0, 1.0
+                    "Oldpeak",
+                    0.0, 10.0, 1.0,
+                    help="ST depression induced by exercise relative "
+                         "to rest. Obtain this from the cardiac test."
                 )
 
+            with col2:
                 slope = st.selectbox(
-                    "ST Slope", [0, 1, 2]
+                    "ST Segment Slope",
+                    [0, 1, 2],
+                    help="ECG measurement category. It should be "
+                         "obtained from a clinical ECG report."
                 )
 
                 ca = st.selectbox(
-                    "Major Vessels", [0, 1, 2, 3, 4]
+                    "Number of Major Vessels",
+                    [0, 1, 2, 3, 4],
+                    help="Number of major vessels visualised by "
+                         "fluoroscopy during a medical examination."
                 )
 
                 thal = st.selectbox(
-                    "Thalassemia", [0, 1, 2, 3]
+                    "Thalassemia Test Category",
+                    [0, 1, 2, 3],
+                    help="Thalassemia-related category used in the "
+                         "original dataset. Obtain the correct "
+                         "classification from clinical records."
                 )
 
             submit = st.form_submit_button(
@@ -850,96 +954,189 @@ elif st.session_state.page == "Assessment":
 
     elif disease == "Kidney Disease":
 
+        st.subheader("Kidney Disease Risk Assessment")
+
+        st.caption(
+            "Kidney assessment uses several blood and urine test "
+            "measurements. Most values below are normally found in "
+            "a kidney function test or related medical report."
+        )
+
         with st.form("kidney_form"):
 
-            st.subheader("Kidney Health Information")
+            st.markdown("#### 1. Personal Information")
+
+            age = st.number_input(
+                "Age (years)",
+                1, 120, 50
+            )
+
+            st.divider()
+            st.markdown("#### 2. Blood and Kidney Function Measurements")
+
+            st.caption(
+                "These measurements are generally obtained through "
+                "blood tests."
+            )
 
             col1, col2 = st.columns(2)
 
             with col1:
-
-                age = st.number_input("Age", 1, 120, 50)
-
                 bp = st.number_input(
-                    "Blood Pressure", 40.0, 250.0, 80.0
-                )
-
-                sg = st.selectbox(
-                    "Specific Gravity",
-                    [1.005, 1.010, 1.015, 1.020, 1.025]
-                )
-
-                al = st.selectbox("Albumin", [0, 1, 2, 3, 4, 5])
-
-                su = st.selectbox("Sugar", [0, 1, 2, 3, 4, 5])
-
-                rbc = st.selectbox(
-                    "Red Blood Cells", ["Normal", "Abnormal"]
-                )
-
-                pc = st.selectbox(
-                    "Pus Cells", ["Normal", "Abnormal"]
-                )
-
-                pcc = st.selectbox(
-                    "Pus Cell Clumps", ["Not Present", "Present"]
-                )
-
-                ba = st.selectbox(
-                    "Bacteria", ["Not Present", "Present"]
+                    "Blood Pressure (mmHg)",
+                    40.0, 250.0, 80.0,
+                    help="Blood pressure measurement."
                 )
 
                 bgr = st.number_input(
-                    "Blood Glucose Random", 0.0, 500.0, 120.0
+                    "Random Blood Glucose (mg/dL)",
+                    0.0, 500.0, 120.0,
+                    help="Random blood glucose level from a blood test."
                 )
 
                 bu = st.number_input(
-                    "Blood Urea", 0.0, 500.0, 40.0
+                    "Blood Urea (mg/dL)",
+                    0.0, 500.0, 40.0,
+                    help="Blood urea measurement from a laboratory report."
                 )
 
                 sc = st.number_input(
-                    "Serum Creatinine", 0.0, 50.0, 1.0
+                    "Serum Creatinine (mg/dL)",
+                    0.0, 50.0, 1.0,
+                    help="A blood measurement commonly used to assess "
+                         "kidney function."
                 )
 
-            with col2:
-
                 sod = st.number_input(
-                    "Sodium", 0.0, 200.0, 135.0
+                    "Sodium (mEq/L)",
+                    0.0, 200.0, 135.0,
+                    help="Blood sodium level."
                 )
 
                 pot = st.number_input(
-                    "Potassium", 0.0, 20.0, 4.5
+                    "Potassium (mEq/L)",
+                    0.0, 20.0, 4.5,
+                    help="Blood potassium level."
                 )
 
+            with col2:
                 hemo = st.number_input(
-                    "Haemoglobin", 0.0, 25.0, 14.0
+                    "Haemoglobin (g/dL)",
+                    0.0, 25.0, 14.0,
+                    help="Haemoglobin level from a blood count."
                 )
 
                 pcv = st.number_input(
-                    "Packed Cell Volume", 0.0, 80.0, 40.0
+                    "Packed Cell Volume (%)",
+                    0.0, 80.0, 40.0,
+                    help="Also called haematocrit. Usually found in "
+                         "a complete blood count."
                 )
 
                 wbcc = st.number_input(
-                    "White Blood Cell Count", 0.0, 30000.0, 8000.0
+                    "White Blood Cell Count",
+                    0.0, 30000.0, 8000.0,
+                    help="White blood cell count from a blood test."
                 )
 
                 rbcc = st.number_input(
-                    "Red Blood Cell Count", 0.0, 10.0, 4.5
+                    "Red Blood Cell Count",
+                    0.0, 10.0, 4.5,
+                    help="Red blood cell count from a blood test."
                 )
 
-                htn = st.selectbox("Hypertension", ["No", "Yes"])
+            st.divider()
+            st.markdown("#### 3. Urine Test Measurements")
 
-                dm = st.selectbox("Diabetes Mellitus", ["No", "Yes"])
+            st.caption(
+                "These values are generally obtained from a urine "
+                "analysis report."
+            )
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                sg = st.selectbox(
+                    "Specific Gravity",
+                    [1.005, 1.010, 1.015, 1.020, 1.025],
+                    help="Measures urine concentration."
+                )
+
+                al = st.selectbox(
+                    "Albumin Level",
+                    [0, 1, 2, 3, 4, 5],
+                    help="Albumin category recorded in the urine test."
+                )
+
+                su = st.selectbox(
+                    "Sugar Level",
+                    [0, 1, 2, 3, 4, 5],
+                    help="Urine sugar category recorded in the report."
+                )
+
+                rbc = st.selectbox(
+                    "Red Blood Cells in Urine",
+                    ["Normal", "Abnormal"]
+                )
+
+                pc = st.selectbox(
+                    "Pus Cells",
+                    ["Normal", "Abnormal"]
+                )
+
+            with col2:
+                pcc = st.selectbox(
+                    "Pus Cell Clumps",
+                    ["Not Present", "Present"]
+                )
+
+                ba = st.selectbox(
+                    "Bacteria in Urine",
+                    ["Not Present", "Present"]
+                )
+
+            st.divider()
+            st.markdown("#### 4. Medical History and Clinical Findings")
+
+            st.caption(
+                "These details should be based on known medical "
+                "history or information provided by a healthcare professional."
+            )
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                htn = st.selectbox(
+                    "History of Hypertension",
+                    ["No", "Yes"]
+                )
+
+                dm = st.selectbox(
+                    "History of Diabetes Mellitus",
+                    ["No", "Yes"]
+                )
 
                 cad = st.selectbox(
-                    "Coronary Artery Disease", ["No", "Yes"]
+                    "Coronary Artery Disease",
+                    ["No", "Yes"]
                 )
 
-                appet = st.selectbox("Appetite", ["Good", "Poor"])
+            with col2:
+                appet = st.selectbox(
+                    "Appetite",
+                    ["Good", "Poor"]
+                )
 
-                pe = st.selectbox("Pedal Edema", ["No", "Yes"])
+                pe = st.selectbox(
+                    "Pedal Edema (Swelling)",
+                    ["No", "Yes"],
+                    help="Swelling, especially in the feet or ankles."
+                )
 
-                ane = st.selectbox("Anaemia", ["No", "Yes"])
+                ane = st.selectbox(
+                    "Anaemia",
+                    ["No", "Yes"]
+                )
 
             submit = st.form_submit_button(
                 "Generate Prediction",
@@ -983,52 +1180,117 @@ elif st.session_state.page == "Assessment":
 
     elif disease == "Liver Disease":
 
+        st.subheader("Liver Disease Risk Assessment")
+
+        st.caption(
+            "This assessment uses blood measurements commonly "
+            "found in liver function test reports."
+        )
+
         with st.form("liver_form"):
 
-            st.subheader("Liver Health Information")
+            st.markdown("#### 1. Personal Information")
 
             col1, col2 = st.columns(2)
 
             with col1:
-
-                age = st.number_input("Age", 1, 120, 45)
-
-                gender = st.selectbox(
-                    "Gender", ["Male", "Female"]
-                )
-
-                total_bilirubin = st.number_input(
-                    "Total Bilirubin", min_value=0.0, value=1.0
-                )
-
-                direct_bilirubin = st.number_input(
-                    "Direct Bilirubin", min_value=0.0, value=0.3
-                )
-
-                alkaline = st.number_input(
-                    "Alkaline Phosphatase", min_value=0.0, value=200.0
+                age = st.number_input(
+                    "Age (years)",
+                    1, 120, 45
                 )
 
             with col2:
+                gender = st.selectbox(
+                    "Gender",
+                    ["Male", "Female"]
+                )
+
+            st.divider()
+            st.markdown("#### 2. Bilirubin Measurements")
+
+            st.caption(
+                "Bilirubin is a substance measured through blood tests "
+                "and can help assess liver function."
+            )
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                total_bilirubin = st.number_input(
+                    "Total Bilirubin (mg/dL)",
+                    min_value=0.0,
+                    value=1.0,
+                    help="Total bilirubin level from a blood test."
+                )
+
+            with col2:
+                direct_bilirubin = st.number_input(
+                    "Direct Bilirubin (mg/dL)",
+                    min_value=0.0,
+                    value=0.3,
+                    help="Direct bilirubin level from a blood test."
+                )
+
+            st.divider()
+            st.markdown("#### 3. Liver Enzyme Measurements")
+
+            st.caption(
+                "These enzyme measurements are commonly included "
+                "in liver function test reports."
+            )
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                alkaline = st.number_input(
+                    "Alkaline Phosphatase (U/L)",
+                    min_value=0.0,
+                    value=200.0,
+                    help="Also called ALP. A liver and bile duct-related "
+                         "enzyme measurement."
+                )
 
                 alamine = st.number_input(
-                    "Alamine Aminotransferase", min_value=0.0, value=30.0
+                    "Alamine Aminotransferase (U/L)",
+                    min_value=0.0,
+                    value=30.0,
+                    help="Also known as ALT, an enzyme measured in blood tests."
                 )
 
+            with col2:
                 aspartate = st.number_input(
-                    "Aspartate Aminotransferase", min_value=0.0, value=35.0
+                    "Aspartate Aminotransferase (U/L)",
+                    min_value=0.0,
+                    value=35.0,
+                    help="Also known as AST, an enzyme measured in blood tests."
                 )
 
+            st.divider()
+            st.markdown("#### 4. Protein Measurements")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
                 total_proteins = st.number_input(
-                    "Total Proteins", min_value=0.0, value=7.0
+                    "Total Proteins (g/dL)",
+                    min_value=0.0,
+                    value=7.0,
+                    help="Total protein level from a blood test."
                 )
 
                 albumin = st.number_input(
-                    "Albumin", min_value=0.0, value=3.5
+                    "Albumin (g/dL)",
+                    min_value=0.0,
+                    value=3.5,
+                    help="Albumin level from a blood test."
                 )
 
+            with col2:
                 ratio = st.number_input(
-                    "Albumin and Globulin Ratio", min_value=0.0, value=1.0
+                    "Albumin and Globulin Ratio",
+                    min_value=0.0,
+                    value=1.0,
+                    help="A ratio calculated from blood protein measurements."
                 )
 
             submit = st.form_submit_button(
@@ -1072,19 +1334,22 @@ elif st.session_state.page == "About":
 
     st.write("")
 
-    st.markdown("""
-    <div class="info-card">
-        <h4>Our Purpose</h4>
-        <p>
-        AI-Powered Early Disease Prediction is a healthcare-focused
-        machine learning platform designed to explore how clinical
-        measurements can support early disease risk assessment.
+    # FIX: HTML is written as concatenated strings
+    # to prevent raw HTML from appearing on the page.
 
-        The platform brings together separate prediction models
-        for diabetes, heart disease, kidney disease and liver disease.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="info-card">'
+        '<h4>Our Purpose</h4>'
+        '<p>'
+        'AI-Powered Early Disease Prediction is a healthcare-focused '
+        'machine learning platform designed to explore how clinical '
+        'measurements can support early disease risk assessment. '
+        'The platform brings together separate prediction models '
+        'for diabetes, heart disease, kidney disease and liver disease.'
+        '</p>'
+        '</div>',
+        unsafe_allow_html=True
+    )
 
     st.write("")
     st.subheader("Our Assessment Modules")
