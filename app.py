@@ -1,59 +1,290 @@
-
 import streamlit as st
 import pandas as pd
 import joblib
 import os
 
-# -----------------------------
+# ----------------------------------
 # PAGE CONFIGURATION
-# -----------------------------
+# ----------------------------------
+
 st.set_page_config(
     page_title="AI-Powered Early Disease Prediction",
     page_icon="🩺",
     layout="wide"
 )
 
-# -----------------------------
+# ----------------------------------
+# CUSTOM CSS
+# ----------------------------------
+
+st.markdown("""
+<style>
+
+.stApp {
+    background-color: #f5f9fd;
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.medical-hero {
+    background: linear-gradient(120deg, #075985, #0284c7);
+    padding: 40px;
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.medical-hero h1 {
+    color: white;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.medical-hero p {
+    color: #e0f2fe;
+    font-size: 17px;
+}
+
+.section-heading {
+    color: #075985;
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.disease-card {
+    background: white;
+    padding: 22px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.result-box {
+    background: #e0f2fe;
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 5px solid #0284c7;
+    margin-top: 20px;
+}
+
+.stButton > button {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+[data-testid="stMetric"] {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #dbeafe;
+}
+
+footer {
+    visibility: hidden;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+# ----------------------------------
 # LOAD TRAINED MODELS
-# -----------------------------
+# ----------------------------------
+
 @st.cache_resource
 def load_models():
+
+    diabetes_file = "diabetes_model.pkl"
+
+    if not os.path.exists(diabetes_file):
+        diabetes_file = "diabetes_model.pkl"
+
     models = {
-        "Diabetes": joblib.load("diabetes_model.pkl"),
-        "Heart Disease": joblib.load("heart_disease_model.pkl"),
-        "Kidney Disease": joblib.load("kidney_disease_model.pkl"),
-        "Liver Disease": joblib.load("liver_disease_model.pkl")
+        "Diabetes": joblib.load(diabetes_file),
+        "Heart Disease": joblib.load(
+            "heart_disease_model.pkl"
+        ),
+        "Kidney Disease": joblib.load(
+            "kidney_disease_model.pkl"
+        ),
+        "Liver Disease": joblib.load(
+            "liver_disease_model.pkl"
+        )
     }
+
     return models
+
 
 try:
     models = load_models()
+
 except Exception as e:
-    st.error(f"Could not load models: {e}")
+    st.error("Unable to load the trained models.")
+    st.write(str(e))
     st.stop()
 
-# -----------------------------
+# ----------------------------------
+# DISEASE INFORMATION
+# ----------------------------------
+
+disease_info = {
+    "Diabetes": {
+        "icon": "🩸",
+        "description": (
+            "Predict diabetes risk using glucose, BMI "
+            "and other health measurements."
+        )
+    },
+
+    "Heart Disease": {
+        "icon": "❤️",
+        "description": (
+            "Assess heart disease risk using clinical "
+            "and cardiovascular measurements."
+        )
+    },
+
+    "Kidney Disease": {
+        "icon": "🫘",
+        "description": (
+            "Predict kidney disease using blood, urine "
+            "and other clinical measurements."
+        )
+    },
+
+    "Liver Disease": {
+        "icon": "🩺",
+        "description": (
+            "Assess liver disease risk using liver "
+            "function test measurements."
+        )
+    }
+}
+
+# ----------------------------------
+# PREDICTION FUNCTION
+# ----------------------------------
+
+def make_prediction(disease, input_data):
+
+    try:
+        model = models[disease]
+
+        input_df = pd.DataFrame([input_data])
+
+        prediction = model.predict(input_df)[0]
+
+        st.markdown(
+            '<div class="section-heading">'
+            '📊 Prediction Results</div>',
+            unsafe_allow_html=True
+        )
+
+        if prediction == 1:
+
+            st.warning(
+                f"Potential {disease} detected "
+                "by the model."
+            )
+
+        else:
+
+            st.success(
+                f"Lower predicted likelihood of {disease}."
+            )
+
+        if hasattr(model, "predict_proba"):
+
+            probabilities = model.predict_proba(
+                input_df
+            )[0]
+
+            classes = list(model.classes_)
+
+            if 1 in classes:
+
+                positive_probability = float(
+                    probabilities[classes.index(1)]
+                )
+
+                percentage = positive_probability * 100
+
+                st.metric(
+                    "Predicted disease probability",
+                    f"{percentage:.1f}%"
+                )
+
+                st.progress(
+                    min(max(positive_probability, 0.0), 1.0)
+                )
+
+        st.info(
+            "This prediction is generated by a machine "
+            "learning model for academic purposes. "
+            "It is not a medical diagnosis."
+        )
+
+    except Exception as e:
+
+        st.error("Prediction could not be completed.")
+        st.write(str(e))
+
+# ----------------------------------
 # WEBSITE HEADER
-# -----------------------------
-st.title("🩺 AI-Powered Early Disease Prediction")
+# ----------------------------------
 
-st.write(
-    "An AI-powered academic screening prototype "
-    "that estimates disease risk using machine learning."
-)
+st.markdown("""
+<div class="medical-hero">
 
-st.warning(
-    "This tool is for educational and research purposes only. "
-    "It is not a medical diagnosis or a substitute for professional advice."
-)
+<h1>🩺 AI-Powered Early Disease Prediction</h1>
+
+<p>
+An intelligent healthcare prediction system powered
+by machine learning.
+</p>
+
+</div>
+""", unsafe_allow_html=True)
+
+# ----------------------------------
+# DASHBOARD STATISTICS
+# ----------------------------------
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.metric("Disease Models", "4")
+
+with col2:
+    st.metric("Prediction Modules", "4")
+
+with col3:
+    st.metric("Technology", "Machine Learning")
 
 st.divider()
 
-# -----------------------------
+# ----------------------------------
 # DISEASE SELECTION
-# -----------------------------
+# ----------------------------------
+
+st.markdown("""
+<div class="section-heading">
+🔬 Disease Prediction Centre
+</div>
+""", unsafe_allow_html=True)
+
+st.write(
+    "Select a disease below to enter clinical "
+    "measurements and generate a prediction."
+)
+
 disease = st.selectbox(
-    "Select a disease to assess:",
+    "Select a disease",
     [
         "Diabetes",
         "Heart Disease",
@@ -62,49 +293,96 @@ disease = st.selectbox(
     ]
 )
 
-st.subheader(f"{disease} Risk Assessment")
+st.markdown(
+    f"""
+    <div class="disease-card">
+    <h2>{disease_info[disease]["icon"]} {disease}</h2>
+    <p>{disease_info[disease]["description"]}</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
-# -----------------------------
-# PREDICTION FUNCTION
-# -----------------------------
-def make_prediction(model, input_data):
-    prediction = model.predict(input_data)[0]
-    probability = model.predict_proba(input_data)[0][1]
+# ----------------------------------
+# DIABETES PREDICTION
+# ----------------------------------
 
-    if prediction == 1:
-        st.error("The model indicates a higher likelihood of the disease.")
-    else:
-        st.success("The model indicates a lower likelihood of the disease.")
-
-    st.metric("Estimated model probability", f"{probability * 100:.2f}%")
-
-    st.caption(
-        "This probability is a model output, not a clinically validated "
-        "estimate of an individual's actual risk."
-    )
-
-# -----------------------------
-# DIABETES FORM
-# -----------------------------
 if disease == "Diabetes":
 
-    st.write("Enter the following health measurements:")
+    st.subheader("Patient Clinical Information")
 
     with st.form("diabetes_form"):
 
-        pregnancies = st.number_input("Pregnancies", 0, 20, 1)
-        glucose = st.number_input("Glucose", 0.0, 300.0, 120.0)
-        blood_pressure = st.number_input("Blood Pressure", 0.0, 200.0, 70.0)
-        skin_thickness = st.number_input("Skin Thickness", 0.0, 100.0, 20.0)
-        insulin = st.number_input("Insulin", 0.0, 900.0, 80.0)
-        bmi = st.number_input("BMI", 0.0, 100.0, 25.0)
-        dpf = st.number_input("Diabetes Pedigree Function", 0.0, 3.0, 0.5)
-        age = st.number_input("Age", 1, 120, 30)
+        col1, col2 = st.columns(2)
 
-        submitted = st.form_submit_button("Predict Diabetes Risk")
+        with col1:
 
-    if submitted:
-        input_data = pd.DataFrame([{
+            pregnancies = st.number_input(
+                "Pregnancies",
+                min_value=0,
+                max_value=20,
+                value=1
+            )
+
+            glucose = st.number_input(
+                "Glucose",
+                min_value=0.0,
+                max_value=300.0,
+                value=120.0
+            )
+
+            blood_pressure = st.number_input(
+                "Blood Pressure",
+                min_value=0.0,
+                max_value=200.0,
+                value=70.0
+            )
+
+            skin_thickness = st.number_input(
+                "Skin Thickness",
+                min_value=0.0,
+                max_value=100.0,
+                value=20.0
+            )
+
+        with col2:
+
+            insulin = st.number_input(
+                "Insulin",
+                min_value=0.0,
+                max_value=900.0,
+                value=80.0
+            )
+
+            bmi = st.number_input(
+                "BMI",
+                min_value=0.0,
+                max_value=80.0,
+                value=25.0
+            )
+
+            dpf = st.number_input(
+                "Diabetes Pedigree Function",
+                min_value=0.0,
+                max_value=3.0,
+                value=0.5
+            )
+
+            age = st.number_input(
+                "Age",
+                min_value=1,
+                max_value=120,
+                value=30
+            )
+
+        submit = st.form_submit_button(
+            "🔍 Predict Diabetes",
+            use_container_width=True
+        )
+
+    if submit:
+
+        input_data = {
             "Pregnancies": pregnancies,
             "Glucose": glucose,
             "BloodPressure": blood_pressure,
@@ -113,42 +391,122 @@ if disease == "Diabetes":
             "BMI": bmi,
             "DiabetesPedigreeFunction": dpf,
             "Age": age
-        }])
+        }
 
-        for col in ["Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI"]:
-            input_data[col] = input_data[col].replace(0, float("nan"))
+        for key in [
+            "Glucose",
+            "BloodPressure",
+            "SkinThickness",
+            "Insulin",
+            "BMI"
+        ]:
 
-        make_prediction(models["Diabetes"], input_data)
+            if input_data[key] == 0:
+                input_data[key] = float("nan")
 
-# -----------------------------
-# HEART DISEASE FORM
-# -----------------------------
+        make_prediction("Diabetes", input_data)
+
+# ----------------------------------
+# HEART DISEASE PREDICTION
+# ----------------------------------
+
 elif disease == "Heart Disease":
 
-    st.write("Enter the required heart health measurements:")
+    st.subheader("Patient Clinical Information")
 
     with st.form("heart_form"):
 
-        age = st.number_input("Age", 1, 120, 45)
-        sex = st.selectbox("Sex", [("Male", 1), ("Female", 0)])
-        cp = st.selectbox("Chest Pain Type", [0, 1, 2, 3])
-        trestbps = st.number_input("Resting Blood Pressure", 80, 250, 120)
-        chol = st.number_input("Cholesterol", 100, 600, 200)
-        fbs = st.selectbox("Fasting Blood Sugar > 120 mg/dl", [0, 1])
-        restecg = st.selectbox("Resting ECG", [0, 1, 2])
-        thalach = st.number_input("Maximum Heart Rate", 60, 250, 150)
-        exang = st.selectbox("Exercise Induced Angina", [0, 1])
-        oldpeak = st.number_input("ST Depression", 0.0, 10.0, 1.0)
-        slope = st.selectbox("Slope", [0, 1, 2])
-        ca = st.selectbox("Number of Major Vessels", [0, 1, 2, 3, 4])
-        thal = st.selectbox("Thal", [3, 6, 7])
+        col1, col2 = st.columns(2)
 
-        submitted = st.form_submit_button("Predict Heart Disease Risk")
+        with col1:
 
-    if submitted:
-        input_data = pd.DataFrame([{
+            age = st.number_input(
+                "Age",
+                min_value=1,
+                max_value=120,
+                value=50
+            )
+
+            sex = st.selectbox(
+                "Sex",
+                ["Male", "Female"]
+            )
+
+            cp = st.selectbox(
+                "Chest Pain Type",
+                [0, 1, 2, 3]
+            )
+
+            trestbps = st.number_input(
+                "Resting Blood Pressure",
+                min_value=50,
+                max_value=250,
+                value=120
+            )
+
+            chol = st.number_input(
+                "Cholesterol",
+                min_value=50,
+                max_value=700,
+                value=200
+            )
+
+            fbs = st.selectbox(
+                "Fasting Blood Sugar above 120",
+                [0, 1]
+            )
+
+            restecg = st.selectbox(
+                "Resting ECG",
+                [0, 1, 2]
+            )
+
+        with col2:
+
+            thalach = st.number_input(
+                "Maximum Heart Rate",
+                min_value=50,
+                max_value=250,
+                value=150
+            )
+
+            exang = st.selectbox(
+                "Exercise Induced Angina",
+                [0, 1]
+            )
+
+            oldpeak = st.number_input(
+                "Oldpeak",
+                min_value=0.0,
+                max_value=10.0,
+                value=1.0
+            )
+
+            slope = st.selectbox(
+                "ST Slope",
+                [0, 1, 2]
+            )
+
+            ca = st.selectbox(
+                "Major Vessels",
+                [0, 1, 2, 3, 4]
+            )
+
+            thal = st.selectbox(
+                "Thalassemia",
+                [0, 1, 2, 3]
+            )
+
+        submit = st.form_submit_button(
+            "🔍 Predict Heart Disease",
+            use_container_width=True
+        )
+
+    if submit:
+
+        input_data = {
             "age": age,
-            "sex": sex[1],
+            "sex": 1 if sex == "Male" else 0,
             "cp": cp,
             "trestbps": trestbps,
             "chol": chol,
@@ -160,101 +518,338 @@ elif disease == "Heart Disease":
             "slope": slope,
             "ca": ca,
             "thal": thal
-        }])
+        }
 
-        make_prediction(models["Heart Disease"], input_data)
+        make_prediction("Heart Disease", input_data)
 
-# -----------------------------
-# KIDNEY DISEASE FORM
-# -----------------------------
+# ----------------------------------
+# KIDNEY DISEASE PREDICTION
+# ----------------------------------
+
 elif disease == "Kidney Disease":
 
-    st.write("Enter the kidney health measurements:")
+    st.subheader("Patient Clinical Information")
 
     with st.form("kidney_form"):
 
-        age = st.number_input("Age", 1, 120, 45)
-        bp = st.number_input("Blood Pressure", 50, 200, 80)
-        sg = st.number_input("Specific Gravity", 1.000, 1.030, 1.020, format="%.3f")
-        al = st.selectbox("Albumin Level", [0, 1, 2, 3, 4, 5])
-        su = st.selectbox("Sugar Level", [0, 1, 2, 3, 4, 5])
-        rbc = st.selectbox("Red Blood Cells", ["normal", "abnormal"])
-        pc = st.selectbox("Pus Cell", ["normal", "abnormal"])
-        pcc = st.selectbox("Pus Cell Clumps", ["notpresent", "present"])
-        ba = st.selectbox("Bacteria", ["notpresent", "present"])
-        bgr = st.number_input("Blood Glucose Random", 50, 500, 120)
-        bu = st.number_input("Blood Urea", 1.0, 400.0, 40.0)
-        sc = st.number_input("Serum Creatinine", 0.1, 30.0, 1.2)
-        sod = st.number_input("Sodium", 80.0, 200.0, 135.0)
-        pot = st.number_input("Potassium", 1.0, 15.0, 4.5)
-        hemo = st.number_input("Haemoglobin", 1.0, 25.0, 13.0)
-        pcv = st.number_input("Packed Cell Volume", 5, 60, 40)
-        wbcc = st.number_input("White Blood Cell Count", 1000, 30000, 8000)
-        rbcc = st.number_input("Red Blood Cell Count", 1.0, 10.0, 5.0)
-        htn = st.selectbox("Hypertension", ["yes", "no"])
-        dm = st.selectbox("Diabetes Mellitus", ["yes", "no"])
-        cad = st.selectbox("Coronary Artery Disease", ["yes", "no"])
-        appet = st.selectbox("Appetite", ["good", "poor"])
-        pe = st.selectbox("Pedal Edema", ["yes", "no"])
-        ane = st.selectbox("Anaemia", ["yes", "no"])
+        col1, col2 = st.columns(2)
 
-        submitted = st.form_submit_button("Predict Kidney Disease Risk")
+        with col1:
 
-    if submitted:
-        input_data = pd.DataFrame([{
-            "age": age, "bp": bp, "sg": sg, "al": al, "su": su,
-            "rbc": rbc, "pc": pc, "pcc": pcc, "ba": ba,
-            "bgr": bgr, "bu": bu, "sc": sc, "sod": sod, "pot": pot,
-            "hemo": hemo, "pcv": pcv, "wbcc": wbcc, "rbcc": rbcc,
-            "htn": htn, "dm": dm, "cad": cad, "appet": appet,
-            "pe": pe, "ane": ane
-        }])
+            age = st.number_input(
+                "Age",
+                min_value=1,
+                max_value=120,
+                value=50
+            )
 
-        make_prediction(models["Kidney Disease"], input_data)
+            bp = st.number_input(
+                "Blood Pressure",
+                min_value=40.0,
+                max_value=250.0,
+                value=80.0
+            )
 
-# -----------------------------
-# LIVER DISEASE FORM
-# -----------------------------
+            sg = st.selectbox(
+                "Specific Gravity",
+                [1.005, 1.010, 1.015, 1.020, 1.025]
+            )
+
+            al = st.selectbox(
+                "Albumin",
+                [0, 1, 2, 3, 4, 5]
+            )
+
+            su = st.selectbox(
+                "Sugar",
+                [0, 1, 2, 3, 4, 5]
+            )
+
+            rbc = st.selectbox(
+                "Red Blood Cells",
+                ["Normal", "Abnormal"]
+            )
+
+            pc = st.selectbox(
+                "Pus Cells",
+                ["Normal", "Abnormal"]
+            )
+
+            pcc = st.selectbox(
+                "Pus Cell Clumps",
+                ["Not Present", "Present"]
+            )
+
+            ba = st.selectbox(
+                "Bacteria",
+                ["Not Present", "Present"]
+            )
+
+            bgr = st.number_input(
+                "Blood Glucose Random",
+                min_value=0.0,
+                max_value=500.0,
+                value=120.0
+            )
+
+            bu = st.number_input(
+                "Blood Urea",
+                min_value=0.0,
+                max_value=500.0,
+                value=40.0
+            )
+
+            sc = st.number_input(
+                "Serum Creatinine",
+                min_value=0.0,
+                max_value=50.0,
+                value=1.0
+            )
+
+        with col2:
+
+            sod = st.number_input(
+                "Sodium",
+                min_value=0.0,
+                max_value=200.0,
+                value=135.0
+            )
+
+            pot = st.number_input(
+                "Potassium",
+                min_value=0.0,
+                max_value=20.0,
+                value=4.5
+            )
+
+            hemo = st.number_input(
+                "Haemoglobin",
+                min_value=0.0,
+                max_value=25.0,
+                value=14.0
+            )
+
+            pcv = st.number_input(
+                "Packed Cell Volume",
+                min_value=0.0,
+                max_value=80.0,
+                value=40.0
+            )
+
+            wbcc = st.number_input(
+                "White Blood Cell Count",
+                min_value=0.0,
+                max_value=30000.0,
+                value=8000.0
+            )
+
+            rbcc = st.number_input(
+                "Red Blood Cell Count",
+                min_value=0.0,
+                max_value=10.0,
+                value=4.5
+            )
+
+            htn = st.selectbox(
+                "Hypertension",
+                ["No", "Yes"]
+            )
+
+            dm = st.selectbox(
+                "Diabetes Mellitus",
+                ["No", "Yes"]
+            )
+
+            cad = st.selectbox(
+                "Coronary Artery Disease",
+                ["No", "Yes"]
+            )
+
+            appet = st.selectbox(
+                "Appetite",
+                ["Good", "Poor"]
+            )
+
+            pe = st.selectbox(
+                "Pedal Edema",
+                ["No", "Yes"]
+            )
+
+            ane = st.selectbox(
+                "Anaemia",
+                ["No", "Yes"]
+            )
+
+        submit = st.form_submit_button(
+            "🔍 Predict Kidney Disease",
+            use_container_width=True
+        )
+
+    if submit:
+
+        input_data = {
+            "age": age,
+            "bp": bp,
+            "sg": sg,
+            "al": al,
+            "su": su,
+            "rbc": 1 if rbc == "Normal" else 0,
+            "pc": 1 if pc == "Normal" else 0,
+            "pcc": 1 if pcc == "Present" else 0,
+            "ba": 1 if ba == "Present" else 0,
+            "bgr": bgr,
+            "bu": bu,
+            "sc": sc,
+            "sod": sod,
+            "pot": pot,
+            "hemo": hemo,
+            "pcv": pcv,
+            "wbcc": wbcc,
+            "rbcc": rbcc,
+            "htn": 1 if htn == "Yes" else 0,
+            "dm": 1 if dm == "Yes" else 0,
+            "cad": 1 if cad == "Yes" else 0,
+            "appet": 1 if appet == "Good" else 0,
+            "pe": 1 if pe == "Yes" else 0,
+            "ane": 1 if ane == "Yes" else 0
+        }
+
+        make_prediction("Kidney Disease", input_data)
+
+# ----------------------------------
+# LIVER DISEASE PREDICTION
+# ----------------------------------
+
 elif disease == "Liver Disease":
 
-    st.write("Enter the liver health measurements:")
+    st.subheader("Patient Clinical Information")
 
     with st.form("liver_form"):
 
-        age = st.number_input("Age", 1, 120, 40)
-        gender = st.selectbox("Gender", ["Male", "Female"])
-        total_bilirubin = st.number_input("Total Bilirubin", 0.0, 100.0, 1.0)
-        direct_bilirubin = st.number_input("Direct Bilirubin", 0.0, 50.0, 0.3)
-        alkaline_phosphotase = st.number_input("Alkaline Phosphotase", 0, 2000, 200)
-        alamine_aminotransferase = st.number_input("Alamine Aminotransferase", 0, 2000, 30)
-        aspartate_aminotransferase = st.number_input("Aspartate Aminotransferase", 0, 2000, 30)
-        total_proteins = st.number_input("Total Proteins", 0.0, 15.0, 6.5)
-        albumin = st.number_input("Albumin", 0.0, 10.0, 3.5)
-        ag_ratio = st.number_input("Albumin and Globulin Ratio", 0.0, 5.0, 1.0)
+        col1, col2 = st.columns(2)
 
-        submitted = st.form_submit_button("Predict Liver Disease Risk")
+        with col1:
 
-    if submitted:
-        input_data = pd.DataFrame([{
+            age = st.number_input(
+                "Age",
+                min_value=1,
+                max_value=120,
+                value=45
+            )
+
+            gender = st.selectbox(
+                "Gender",
+                ["Male", "Female"]
+            )
+
+            total_bilirubin = st.number_input(
+                "Total Bilirubin",
+                min_value=0.0,
+                value=1.0
+            )
+
+            direct_bilirubin = st.number_input(
+                "Direct Bilirubin",
+                min_value=0.0,
+                value=0.3
+            )
+
+            alkaline = st.number_input(
+                "Alkaline Phosphatase",
+                min_value=0.0,
+                value=200.0
+            )
+
+        with col2:
+
+            alamine = st.number_input(
+                "Alamine Aminotransferase",
+                min_value=0.0,
+                value=30.0
+            )
+
+            aspartate = st.number_input(
+                "Aspartate Aminotransferase",
+                min_value=0.0,
+                value=35.0
+            )
+
+            total_proteins = st.number_input(
+                "Total Proteins",
+                min_value=0.0,
+                value=7.0
+            )
+
+            albumin = st.number_input(
+                "Albumin",
+                min_value=0.0,
+                value=3.5
+            )
+
+            ratio = st.number_input(
+                "Albumin and Globulin Ratio",
+                min_value=0.0,
+                value=1.0
+            )
+
+        submit = st.form_submit_button(
+            "🔍 Predict Liver Disease",
+            use_container_width=True
+        )
+
+    if submit:
+
+        input_data = {
             "Age": age,
-            "Gender": gender,
+            "Gender": 1 if gender == "Male" else 0,
             "Total_Bilirubin": total_bilirubin,
             "Direct_Bilirubin": direct_bilirubin,
-            "Alkaline_Phosphotase": alkaline_phosphotase,
-            "Alamine_Aminotransferase": alamine_aminotransferase,
-            "Aspartate_Aminotransferase": aspartate_aminotransferase,
+            "Alkaline_Phosphotase": alkaline,
+            "Alamine_Aminotransferase": alamine,
+            "Aspartate_Aminotransferase": aspartate,
             "Total_Proteins": total_proteins,
             "Albumin": albumin,
-            "Albumin_and_Globulin_Ratio": ag_ratio
-        }])
+            "Albumin_and_Globulin_Ratio": ratio
+        }
 
-        make_prediction(models["Liver Disease"], input_data)
+        make_prediction("Liver Disease", input_data)
 
-# -----------------------------
+# ----------------------------------
+# ABOUT THE SYSTEM
+# ----------------------------------
+
+st.divider()
+
+with st.expander("ℹ️ About This System"):
+
+    st.write("""
+    AI-Powered Early Disease Prediction is a
+    machine learning-based web application
+    developed as a final-year Computer Science
+    project.
+
+    The system integrates four trained disease
+    prediction models into a single platform.
+    """)
+
+    st.write("""
+    **Technologies Used**
+    - Python
+    - Streamlit
+    - Scikit-learn
+    - Pandas
+    - Joblib
+    - Google Colab
+    - GitHub
+    """)
+
+# ----------------------------------
 # FOOTER
-# -----------------------------
+# ----------------------------------
+
 st.divider()
 
 st.caption(
-    "AI-Powered Early Disease Prediction | Academic Final-Year Project"
+    "AI-Powered Early Disease Prediction | "
+    "Academic Final-Year Project"
 )
