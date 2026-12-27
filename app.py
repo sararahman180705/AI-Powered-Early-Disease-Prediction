@@ -25,23 +25,18 @@ if "page" not in st.session_state:
 if "selected_disease" not in st.session_state:
     st.session_state.selected_disease = "Diabetes"
 
-if "prediction_result" not in st.session_state:
-    st.session_state.prediction_result = None
-
 
 def navigate(page):
     st.session_state.page = page
-    st.session_state.prediction_result = None
 
 
 def select_disease(disease):
     st.session_state.selected_disease = disease
     st.session_state.page = "Assessment"
-    st.session_state.prediction_result = None
 
 
 # =====================================================
-# 3. CUSTOM DESIGN
+# 3. PROFESSIONAL DESIGN
 # =====================================================
 
 st.markdown("""
@@ -49,18 +44,15 @@ st.markdown("""
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
-}
-
 .stApp {
-    background: #ffffff;
-    color: #19324d;
+    background-color: #f8fbff;
+    color: #193650;
+    font-family: 'Inter', sans-serif;
 }
 
 .block-container {
     max-width: 1250px;
-    padding-top: 1.2rem;
+    padding-top: 1.5rem;
     padding-bottom: 3rem;
 }
 
@@ -76,221 +68,154 @@ footer {
     visibility: hidden;
 }
 
-/* NAVIGATION */
+/* Buttons */
 
-.nav-logo {
-    font-size: 21px;
-    font-weight: 800;
-    color: #173653;
-    line-height: 1.2;
-}
-
-.nav-subtitle {
-    font-size: 12px;
-    color: #718096;
-}
-
-div.stButton > button {
+.stButton > button {
     border-radius: 9px;
     font-weight: 600;
-    border: 1px solid #d5e2ed;
+    min-height: 42px;
+    border: 1px solid #d5e3ef;
     transition: 0.2s;
 }
 
-div.stButton > button:hover {
-    border-color: #2674b8;
-    color: #2674b8;
+.stButton > button:hover {
+    border-color: #2878b9;
+    color: #2878b9;
 }
 
-/* HERO */
+/* Main hero */
 
-.hero {
-    background: linear-gradient(115deg, #f5fbff 0%, #e5f2ff 100%);
-    border-radius: 4px;
-    padding: 75px 55px;
-    min-height: 420px;
-    border: 1px solid #edf4fa;
+.hero-container {
+    background: linear-gradient(120deg, #eaf5ff, #f5faff);
+    border: 1px solid #e0edf8;
+    border-radius: 18px;
+    padding: 55px 45px;
+    margin-top: 15px;
+    margin-bottom: 25px;
 }
 
 .hero-label {
-    display: inline-block;
-    background: #e3f1fc;
-    color: #28699e;
-    border: 1px solid #c9e1f4;
-    border-radius: 25px;
-    padding: 8px 17px;
+    color: #2878b9;
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
+    letter-spacing: 2px;
 }
 
-.hero h1 {
-    color: #142f4d;
-    font-size: 52px;
-    line-height: 1.13;
+.hero-title {
+    color: #163652;
+    font-size: 43px;
     font-weight: 800;
-    margin-bottom: 20px;
+    line-height: 1.2;
 }
 
-.hero h1 span {
-    color: #2879bd;
-}
-
-.hero p {
-    color: #61758a;
-    font-size: 17px;
+.hero-description {
+    color: #647b90;
+    font-size: 16px;
     line-height: 1.8;
-    max-width: 620px;
 }
 
-/* SECTION HEADINGS */
+/* Section headings */
 
 .section-label {
-    color: #3678a9;
+    color: #347db4;
     font-size: 11px;
-    letter-spacing: 1.4px;
     font-weight: 700;
-    text-align: center;
-    margin-bottom: 10px;
+    letter-spacing: 2px;
 }
 
 .section-title {
     color: #183650;
     font-size: 29px;
     font-weight: 800;
-    text-align: center;
-    margin-bottom: 10px;
 }
 
-.section-description {
-    color: #718096;
-    text-align: center;
-    font-size: 14px;
-    margin-bottom: 30px;
-}
-
-/* DISEASE CARDS */
+/* Disease cards */
 
 .disease-card {
     background: white;
-    border: 1px solid #dce7ef;
-    border-radius: 13px;
-    overflow: hidden;
-    min-height: 190px;
-    box-shadow: 0 3px 12px rgba(25, 60, 90, 0.04);
-}
-
-.disease-card-top {
-    height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 38px;
-}
-
-.diabetes-bg {
-    background: #eaf5ff;
-}
-
-.heart-bg {
-    background: #fff0ef;
-}
-
-.kidney-bg {
-    background: #eaf8f6;
-}
-
-.liver-bg {
-    background: #fff5e8;
-}
-
-.disease-card-content {
-    padding: 14px;
-}
-
-.disease-card-content h4 {
-    color: #1d3853;
-    font-size: 14px;
-    margin-bottom: 7px;
-}
-
-.disease-card-content p {
-    color: #718096;
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-/* GENERAL CARDS */
-
-.info-card {
-    background: white;
-    border: 1px solid #dce6ee;
-    border-radius: 12px;
+    border: 1px solid #e0eaf2;
+    border-radius: 14px;
     padding: 22px;
-    min-height: 120px;
+    min-height: 190px;
+    margin-bottom: 8px;
+    box-shadow: 0 3px 12px rgba(20, 60, 90, 0.04);
 }
 
-.info-card h4 {
-    color: #1b3853;
-    font-size: 15px;
+.disease-icon {
+    font-size: 34px;
 }
 
-.info-card p {
-    color: #718096;
+.disease-title {
+    color: #183650;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.disease-description {
+    color: #718397;
     font-size: 12px;
     line-height: 1.7;
 }
 
-/* ASSESSMENT */
+/* Information cards */
+
+.info-card {
+    background: white;
+    border: 1px solid #e0eaf2;
+    border-radius: 13px;
+    padding: 22px;
+    min-height: 135px;
+}
+
+.info-card h4 {
+    color: #183650;
+    font-size: 15px;
+}
+
+.info-card p {
+    color: #718397;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Assessment header */
 
 .assessment-header {
-    background: linear-gradient(120deg, #edf7ff, #f6fbff);
-    padding: 30px;
+    background: linear-gradient(120deg, #eaf5ff, #f7fbff);
+    border: 1px solid #e0edf8;
     border-radius: 15px;
-    border: 1px solid #dfebf5;
-    margin-bottom: 25px;
+    padding: 28px;
+    margin-bottom: 20px;
 }
 
-.assessment-header h1 {
-    color: #183650;
-    font-size: 30px;
-}
-
-.assessment-header p {
-    color: #718096;
-}
-
-/* FORMS */
+/* Forms */
 
 [data-testid="stForm"] {
     background: white;
-    border: 1px solid #e0e9f0;
-    padding: 25px;
+    border: 1px solid #e0eaf2;
     border-radius: 14px;
+    padding: 22px;
 }
 
 [data-testid="stFormSubmitButton"] button {
-    background: #286eae;
+    background: #2878b9;
     color: white;
     border: none;
-    min-height: 45px;
+    min-height: 46px;
 }
 
 [data-testid="stFormSubmitButton"] button:hover {
-    background: #185a94;
+    background: #195f98;
     color: white;
 }
 
-/* FOOTER */
+/* Footer */
 
-.footer {
-    background: #edf6ff;
-    padding: 30px;
-    border-radius: 12px;
-    color: #60758a;
-    font-size: 12px;
-    line-height: 1.8;
+.footer-container {
+    background: #eaf4fd;
+    border-radius: 13px;
+    padding: 25px;
+    margin-top: 30px;
 }
 
 </style>
@@ -298,25 +223,38 @@ div.stButton > button:hover {
 
 
 # =====================================================
-# 4. LOAD TRAINED MODELS
+# 4. LOAD MODELS
 # =====================================================
 
 @st.cache_resource
 def load_models():
 
-    return {
-        "Diabetes": joblib.load("diabetes_model.pkl"),
-        "Heart Disease": joblib.load("heart_disease_model.pkl"),
-        "Kidney Disease": joblib.load("kidney_disease_model.pkl"),
-        "Liver Disease": joblib.load("liver_disease_model.pkl")
+    model_files = {
+        "Diabetes": "diabetes_model.pkl",
+        "Heart Disease": "heart_disease_model.pkl",
+        "Kidney Disease": "kidney_disease_model.pkl",
+        "Liver Disease": "liver_disease_model.pkl"
     }
+
+    loaded = {}
+
+    for disease, filename in model_files.items():
+
+        if not os.path.exists(filename):
+            raise FileNotFoundError(
+                f"Model file not found: {filename}"
+            )
+
+        loaded[disease] = joblib.load(filename)
+
+    return loaded
 
 
 try:
     models = load_models()
 
 except Exception as e:
-    st.error("Unable to load the trained prediction models.")
+    st.error("Unable to load the trained models.")
     st.code(str(e))
     st.stop()
 
@@ -328,43 +266,37 @@ except Exception as e:
 diseases = {
     "Diabetes": {
         "icon": "🩸",
-        "style": "diabetes-bg",
         "description": "Assess diabetes risk using glucose, BMI and other metabolic indicators."
     },
 
     "Heart Disease": {
         "icon": "❤️",
-        "style": "heart-bg",
-        "description": "Explore cardiovascular risk using key indicators and cardiac measurements."
+        "description": "Explore cardiovascular risk using clinical and cardiac measurements."
     },
 
     "Kidney Disease": {
         "icon": "🫘",
-        "style": "kidney-bg",
-        "description": "Review kidney health using urinalysis, blood tests and clinical measurements."
+        "description": "Review kidney health using blood, urine and clinical measurements."
     },
 
     "Liver Disease": {
         "icon": "🩺",
-        "style": "liver-bg",
-        "description": "Evaluate liver health indicators using enzyme levels and laboratory results."
+        "description": "Evaluate liver health using enzyme levels and laboratory results."
     }
 }
 
 
 # =====================================================
-# 6. NAVIGATION BAR
+# 6. NAVIGATION
 # =====================================================
 
 nav1, nav2, nav3, nav4, nav5, nav6 = st.columns(
-    [2.8, 1, 1.5, 1, 0.8, 1.5]
+    [2.7, 1, 1.6, 0.8, 0.8, 1.5]
 )
 
 with nav1:
-    st.markdown("""
-    <div class="nav-logo">✚ AI Disease Prediction</div>
-    <div class="nav-subtitle">Clinical Intelligence Platform</div>
-    """, unsafe_allow_html=True)
+    st.markdown("### ✚ AI Disease Prediction")
+    st.caption("Clinical Intelligence Platform")
 
 with nav2:
     if st.button("Home", use_container_width=True):
@@ -387,7 +319,7 @@ with nav5:
         st.rerun()
 
 with nav6:
-    if st.button("Create Account →", type="primary", use_container_width=True):
+    if st.button("Register →", type="primary", use_container_width=True):
         navigate("Register")
         st.rerun()
 
@@ -403,44 +335,32 @@ def make_prediction(disease, input_data):
     try:
 
         model = models[disease]
+
         input_df = pd.DataFrame([input_data])
 
-        # Preserve the feature order used during training
+        # Match model feature order where available
         if hasattr(model, "feature_names_in_"):
 
-            expected_features = list(model.feature_names_in_)
+            expected = list(model.feature_names_in_)
 
             missing = [
-                feature for feature in expected_features
+                feature for feature in expected
                 if feature not in input_df.columns
             ]
 
-            extra = [
-                feature for feature in input_df.columns
-                if feature not in expected_features
-            ]
-
-            if missing or extra:
+            if missing:
                 st.error(
-                    "The assessment inputs do not match the "
-                    "features expected by the trained model."
+                    "Some required model features are missing: "
+                    + ", ".join(missing)
                 )
-
-                if missing:
-                    st.write("Missing features:", missing)
-
-                if extra:
-                    st.write("Unexpected features:", extra)
-
                 return
 
-            input_df = input_df[expected_features]
+            input_df = input_df[expected]
 
         prediction = model.predict(input_df)[0]
 
-        st.session_state.prediction_result = int(prediction)
-
-        st.markdown("### Prediction Results")
+        st.divider()
+        st.subheader("📊 Prediction Results")
 
         if prediction == 1:
             st.warning(
@@ -473,14 +393,14 @@ def make_prediction(disease, input_data):
                 )
 
         st.info(
-            "This tool is intended for educational and research "
-            "purposes. Its predictions are not medical diagnoses "
-            "and should not replace professional medical advice."
+            "This is an academic machine learning prediction, "
+            "not a medical diagnosis. Consult a qualified "
+            "healthcare professional for medical advice."
         )
 
     except Exception as e:
 
-        st.error("The prediction could not be completed.")
+        st.error("Prediction could not be completed.")
         st.code(str(e))
 
 
@@ -491,42 +411,46 @@ def make_prediction(disease, input_data):
 if st.session_state.page == "Home":
 
     st.markdown("""
-    <div class="hero">
+    <div class="hero-container">
 
         <div class="hero-label">
             ✧ &nbsp; AI-POWERED HEALTHCARE
         </div>
 
-        <h1>
-            AI-Powered Early<br>
-            <span>Disease Prediction</span>
-        </h1>
+        <br>
 
-        <p>
-            An intelligent healthcare platform that uses
-            machine learning to analyse clinical information
-            and support early disease risk assessment.
-        </p>
+        <div class="hero-title">
+            AI-Powered Early<br>
+            <span style="color:#2878b9;">
+                Disease Prediction
+            </span>
+        </div>
+
+        <br>
+
+        <div class="hero-description">
+            An intelligent healthcare platform that analyses
+            clinical information using machine learning to
+            support early disease risk assessment.
+        </div>
 
     </div>
     """, unsafe_allow_html=True)
 
-    st.write("")
+    c1, c2, c3 = st.columns([1.3, 1.2, 2.5])
 
-    button1, button2, empty = st.columns([1.2, 1, 2])
-
-    with button1:
+    with c1:
         if st.button(
-            "＋ Start Health Assessment →",
+            "＋ Start Health Assessment",
             type="primary",
             use_container_width=True
         ):
             navigate("Disease Prediction")
             st.rerun()
 
-    with button2:
+    with c2:
         if st.button(
-            "Explore Disease Models",
+            "Explore Assessments",
             use_container_width=True
         ):
             navigate("Disease Prediction")
@@ -535,37 +459,35 @@ if st.session_state.page == "Home":
     st.write("")
     st.write("")
 
-    st.markdown("""
-    <div class="section-label">
-        CLINICAL ASSESSMENT
-    </div>
+    st.markdown(
+        '<div class="section-label">CLINICAL ASSESSMENT</div>',
+        unsafe_allow_html=True
+    )
 
-    <div class="section-title">
-        Explore Disease Predictions
-    </div>
+    st.markdown(
+        '<div class="section-title">Explore Disease Predictions</div>',
+        unsafe_allow_html=True
+    )
 
-    <div class="section-description">
-        Choose from four specialised models built around
-        clinical measurements for common conditions.
-    </div>
-    """, unsafe_allow_html=True)
+    st.caption(
+        "Choose a specialised assessment to get started."
+    )
 
-    cols = st.columns(4)
+    columns = st.columns(4)
 
-    for i, (name, info) in enumerate(diseases.items()):
+    for index, (name, info) in enumerate(diseases.items()):
 
-        with cols[i]:
+        with columns[index]:
 
             st.markdown(
                 f"""
                 <div class="disease-card">
-                    <div class="disease-card-top {info['style']}">
-                        {info['icon']}
-                    </div>
-
-                    <div class="disease-card-content">
-                        <h4>{name} Prediction</h4>
-                        <p>{info['description']}</p>
+                    <div class="disease-icon">{info['icon']}</div>
+                    <br>
+                    <div class="disease-title">{name}</div>
+                    <br>
+                    <div class="disease-description">
+                        {info['description']}
                     </div>
                 </div>
                 """,
@@ -583,48 +505,49 @@ if st.session_state.page == "Home":
     st.write("")
     st.write("")
 
-    st.markdown("""
-    <div style="
-        background:#f1f8ff;
-        padding:35px 25px;
-        border-radius:8px;
-    ">
+    st.markdown(
+        '<div class="section-label">THE PROCESS</div>',
+        unsafe_allow_html=True
+    )
 
-        <div class="section-label">
-            THE ASSESSMENT PROCESS
-        </div>
+    st.markdown(
+        '<div class="section-title">How the platform works</div>',
+        unsafe_allow_html=True
+    )
 
-        <div class="section-title">
-            How the platform works
-        </div>
+    st.caption(
+        "A guided process from clinical information to model output."
+    )
 
-        <div class="section-description">
-            From entering clinical information to reviewing an assessment.
-        </div>
+    steps = [
+        ("01", "Select an Assessment",
+         "Choose the disease assessment you want to explore."),
 
-    </div>
-    """, unsafe_allow_html=True)
+        ("02", "Enter Clinical Information",
+         "Provide the requested clinical measurements."),
 
-    steps = st.columns(4)
+        ("03", "AI Model Analysis",
+         "The selected machine learning model processes the inputs."),
 
-    step_data = [
-        ("01", "Create an Account", "Set up an account to access your personal platform."),
-        ("02", "Enter Medical Information", "Choose a model and enter the requested clinical measurements."),
-        ("03", "AI Model Analysis", "The selected model processes the submitted information."),
-        ("04", "View Prediction Results", "Review the model output and its limitations.")
+        ("04", "Review the Results",
+         "View the prediction generated by the selected model.")
     ]
 
-    for col, item in zip(steps, step_data):
+    step_columns = st.columns(4)
+
+    for col, step in zip(step_columns, steps):
 
         with col:
+
             st.markdown(
                 f"""
                 <div class="info-card">
-                    <div style="color:#347bb3;font-weight:700;">
-                        {item[0]}
+                    <div style="color:#2878b9;font-weight:800;">
+                        {step[0]}
                     </div>
-                    <h4>{item[1]}</h4>
-                    <p>{item[2]}</p>
+                    <br>
+                    <h4>{step[1]}</h4>
+                    <p>{step[2]}</p>
                 </div>
                 """,
                 unsafe_allow_html=True
@@ -633,44 +556,50 @@ if st.session_state.page == "Home":
     st.write("")
     st.write("")
 
-    st.markdown("""
-    <div class="section-label">
-        PLATFORM FEATURES
-    </div>
+    st.markdown(
+        '<div class="section-label">PLATFORM HIGHLIGHTS</div>',
+        unsafe_allow_html=True
+    )
 
-    <div class="section-title">
-        Why choose this platform?
-    </div>
-
-    <div class="section-description">
-        Explore the assessment process, from entering clinical
-        data to interpreting a model's output.
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-title">Designed around assessment</div>',
+        unsafe_allow_html=True
+    )
 
     features = [
-        ("✧ AI-powered assessment", "Explore how machine learning can support early risk assessment."),
-        ("⬡ Multiple disease assessments", "Separate clinical workflows for diabetes, heart, kidney and liver disease."),
-        ("▥ Model evaluation", "Review model performance and evaluation metrics."),
-        ("⚒ Explainable AI", "Understand how model explanations can help interpret predictions."),
-        ("▣ Guided forms", "Work through clearly labelled clinical inputs."),
-        ("◷ Assessment history", "A future feature for reviewing saved assessments.")
+        ("✧", "Machine Learning",
+         "Explore predictions generated using trained machine learning models."),
+
+        ("◇", "Multiple Assessments",
+         "Access four separate disease assessment workflows."),
+
+        ("▤", "Clinical Measurements",
+         "Enter structured health information through guided forms."),
+
+        ("⌕", "Model Explainability",
+         "Explore how explainable AI can help interpret model behaviour."),
+
+        ("◎", "Simple Navigation",
+         "Move between the homepage, assessments and platform information."),
+
+        ("▣", "Prediction Results",
+         "Review the output generated from the submitted information.")
     ]
 
     for row in range(2):
 
-        feature_cols = st.columns(3)
+        feature_columns = st.columns(3)
 
         for j in range(3):
 
-            title, description = features[row * 3 + j]
+            icon, title, description = features[row * 3 + j]
 
-            with feature_cols[j]:
+            with feature_columns[j]:
 
                 st.markdown(
                     f"""
                     <div class="info-card">
-                        <h4>{title}</h4>
+                        <h4>{icon} &nbsp; {title}</h4>
                         <p>{description}</p>
                     </div>
                     """,
@@ -678,49 +607,49 @@ if st.session_state.page == "Home":
                 )
 
     st.write("")
-    st.write("")
 
-    if st.button("Learn More About the Platform →"):
+    if st.button("Discover More About Us →"):
         navigate("About")
         st.rerun()
 
 
 # =====================================================
-# 9. DISEASE PREDICTION PAGE
+# 9. DISEASE SELECTION PAGE
 # =====================================================
 
 elif st.session_state.page == "Disease Prediction":
 
-    st.markdown("""
-    <div class="section-label">
-        CLINICAL ASSESSMENT
-    </div>
+    st.markdown(
+        '<div class="section-label">CLINICAL ASSESSMENT</div>',
+        unsafe_allow_html=True
+    )
 
-    <div class="section-title">
-        Disease Prediction
-    </div>
+    st.markdown(
+        '<div class="section-title">Choose Your Assessment</div>',
+        unsafe_allow_html=True
+    )
 
-    <div class="section-description">
-        Select a disease assessment to get started.
-    </div>
-    """, unsafe_allow_html=True)
+    st.write(
+        "Select a disease below to open its dedicated assessment form."
+    )
 
-    cols = st.columns(2)
+    st.write("")
 
-    for i, (name, info) in enumerate(diseases.items()):
+    columns = st.columns(2)
 
-        with cols[i % 2]:
+    for index, (name, info) in enumerate(diseases.items()):
+
+        with columns[index % 2]:
 
             st.markdown(
                 f"""
                 <div class="disease-card">
-                    <div class="disease-card-top {info['style']}">
-                        {info['icon']}
-                    </div>
-
-                    <div class="disease-card-content">
-                        <h4>{name} Prediction</h4>
-                        <p>{info['description']}</p>
+                    <div class="disease-icon">{info['icon']}</div>
+                    <br>
+                    <div class="disease-title">{name} Prediction</div>
+                    <br>
+                    <div class="disease-description">
+                        {info['description']}
                     </div>
                 </div>
                 """,
@@ -737,7 +666,7 @@ elif st.session_state.page == "Disease Prediction":
 
 
 # =====================================================
-# 10. INDIVIDUAL ASSESSMENT PAGES
+# 10. ASSESSMENT PAGES
 # =====================================================
 
 elif st.session_state.page == "Assessment":
@@ -747,11 +676,8 @@ elif st.session_state.page == "Assessment":
     st.markdown(
         f"""
         <div class="assessment-header">
-            <h1>{diseases[disease]['icon']} {disease} Assessment</h1>
-            <p>
-                Enter the requested clinical information
-                to generate a model prediction.
-            </p>
+            <h2>{diseases[disease]['icon']} {disease} Assessment</h2>
+            <p>Enter the requested clinical information below.</p>
         </div>
         """,
         unsafe_allow_html=True
@@ -1144,39 +1070,36 @@ elif st.session_state.page == "Assessment":
 
 elif st.session_state.page == "About":
 
-    st.markdown("""
-    <div class="section-label">ABOUT THE PLATFORM</div>
+    st.markdown(
+        '<div class="section-label">ABOUT THE PLATFORM</div>',
+        unsafe_allow_html=True
+    )
 
-    <div class="section-title">
-        About AI-Powered Early Disease Prediction
-    </div>
+    st.markdown(
+        '<div class="section-title">About Us</div>',
+        unsafe_allow_html=True
+    )
 
-    <div class="section-description">
-        An intelligent platform exploring the use of
-        machine learning in early disease risk assessment.
-    </div>
-    """, unsafe_allow_html=True)
+    st.write("")
 
     st.markdown("""
     <div class="info-card">
 
-    <h4>Our Purpose</h4>
+        <h4>Our Purpose</h4>
 
-    <p>
-    AI-Powered Early Disease Prediction is a healthcare-focused
-    machine learning platform designed to explore how clinical
-    measurements can be analysed to support early disease
-    risk assessment.
+        <p>
+        AI-Powered Early Disease Prediction is a healthcare-focused
+        machine learning platform designed to explore how clinical
+        measurements can support early disease risk assessment.
 
-    The platform brings together separate prediction models
-    for diabetes, heart disease, kidney disease and liver disease.
-    </p>
+        The platform brings together separate prediction models
+        for diabetes, heart disease, kidney disease and liver disease.
+        </p>
 
     </div>
     """, unsafe_allow_html=True)
 
     st.write("")
-
     st.subheader("Our Assessment Modules")
 
     for name, info in diseases.items():
@@ -1193,23 +1116,21 @@ elif st.session_state.page == "About":
 
         st.write("")
 
-    st.subheader("Artificial Intelligence and Healthcare")
+    st.subheader("Artificial Intelligence in Healthcare")
 
     st.write("""
-    Machine learning techniques can identify patterns in
-    clinical datasets and generate predictions based on
-    previously observed data.
+    Machine learning techniques can identify patterns in clinical
+    datasets and generate predictions based on previously observed
+    information.
 
-    This project explores the application of supervised
-    machine learning models to selected disease prediction
-    tasks and provides an interface for entering clinical
-    measurements and reviewing model outputs.
+    This project explores supervised machine learning approaches
+    for selected disease prediction tasks. Users can enter clinical
+    measurements and review the resulting model outputs.
     """)
 
     st.info(
-        "This platform is an academic project. It is not "
-        "a substitute for clinical examination, diagnosis "
-        "or treatment."
+        "This platform is an academic project and is not a "
+        "replacement for professional medical diagnosis."
     )
 
 
@@ -1219,27 +1140,27 @@ elif st.session_state.page == "About":
 
 elif st.session_state.page == "Login":
 
-    left, center, right = st.columns([1, 1.4, 1])
+    left, center, right = st.columns([1, 1.5, 1])
 
     with center:
 
-        st.markdown("""
-        <div class="section-label">WELCOME BACK</div>
+        st.markdown(
+            '<div class="section-label">WELCOME BACK</div>',
+            unsafe_allow_html=True
+        )
 
-        <div class="section-title">
-            Sign in to your account
-        </div>
+        st.markdown(
+            '<div class="section-title">Sign In</div>',
+            unsafe_allow_html=True
+        )
 
-        <div class="section-description">
-            Access your healthcare assessment platform.
-        </div>
-        """, unsafe_allow_html=True)
+        st.caption("Access your assessment platform.")
 
         with st.form("login_form"):
 
             email = st.text_input(
                 "Email Address",
-                placeholder="Enter your email address"
+                placeholder="Enter your email"
             )
 
             password = st.text_input(
@@ -1254,14 +1175,15 @@ elif st.session_state.page == "Login":
             )
 
         if submit:
+
             st.info(
-                "The login interface is ready. Secure account "
+                "The login interface is ready. Secure "
                 "authentication has not yet been connected."
             )
 
         st.write("Don't have an account?")
 
-        if st.button("Create an Account", use_container_width=True):
+        if st.button("Create an Account"):
             navigate("Register")
             st.rerun()
 
@@ -1272,21 +1194,21 @@ elif st.session_state.page == "Login":
 
 elif st.session_state.page == "Register":
 
-    left, center, right = st.columns([1, 1.4, 1])
+    left, center, right = st.columns([1, 1.5, 1])
 
     with center:
 
-        st.markdown("""
-        <div class="section-label">GET STARTED</div>
+        st.markdown(
+            '<div class="section-label">GET STARTED</div>',
+            unsafe_allow_html=True
+        )
 
-        <div class="section-title">
-            Create your account
-        </div>
+        st.markdown(
+            '<div class="section-title">Create Your Account</div>',
+            unsafe_allow_html=True
+        )
 
-        <div class="section-description">
-            Create an account to access the platform.
-        </div>
-        """, unsafe_allow_html=True)
+        st.caption("Create an account to access the platform.")
 
         with st.form("register_form"):
 
@@ -1297,7 +1219,7 @@ elif st.session_state.page == "Register":
 
             email = st.text_input(
                 "Email Address",
-                placeholder="Enter your email address"
+                placeholder="Enter your email"
             )
 
             password = st.text_input(
@@ -1328,7 +1250,7 @@ elif st.session_state.page == "Register":
                 st.error("Please complete all required fields.")
 
             elif password != confirm_password:
-                st.error("The passwords do not match.")
+                st.error("Passwords do not match.")
 
             elif not agree:
                 st.error("Please acknowledge the platform's purpose.")
@@ -1342,7 +1264,7 @@ elif st.session_state.page == "Register":
 
         st.write("Already have an account?")
 
-        if st.button("Sign In", use_container_width=True):
+        if st.button("Sign In"):
             navigate("Login")
             st.rerun()
 
@@ -1351,28 +1273,16 @@ elif st.session_state.page == "Register":
 # 14. FOOTER
 # =====================================================
 
-st.write("")
-st.write("")
+st.divider()
 
-st.markdown("""
-<div class="footer">
+st.markdown("### ✚ AI Disease Prediction")
 
-<div style="font-weight:800;color:#244b6d;font-size:16px;">
-✚ AI Disease Prediction
-</div>
+st.caption(
+    "Clinical Intelligence Platform | Academic Project"
+)
 
-Clinical Intelligence Platform
-
-<br>
-
-An academic machine learning project exploring the use
-of clinical data for early disease risk assessment.
-
-<br><br>
-
-This platform is intended for educational and decision-support
-purposes only. It is not a medical diagnosis. Consult a
-qualified healthcare professional for medical advice.
-
-</div>
-""", unsafe_allow_html=True)
+st.caption(
+    "This platform provides educational machine learning "
+    "predictions and is not a substitute for professional "
+    "medical advice or diagnosis."
+)
