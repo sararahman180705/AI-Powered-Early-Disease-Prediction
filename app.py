@@ -3,7 +3,6 @@ import streamlit as st
 import pandas as pd
 import joblib
 import os
-import textwrap
 
 # =====================================================
 # 1. PAGE CONFIGURATION
@@ -42,7 +41,6 @@ def select_disease(disease):
 
 st.markdown("""
 <style>
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 .stApp {
@@ -61,15 +59,9 @@ header[data-testid="stHeader"] {
     background: transparent;
 }
 
-footer {
+footer, #MainMenu {
     visibility: hidden;
 }
-
-#MainMenu {
-    visibility: hidden;
-}
-
-/* Buttons */
 
 .stButton > button {
     border-radius: 9px;
@@ -84,7 +76,7 @@ footer {
     color: #2878b9;
 }
 
-/* Main hero */
+/* Homepage hero */
 
 .hero-container {
     background: linear-gradient(120deg, #eaf5ff, #f5faff);
@@ -339,7 +331,6 @@ def make_prediction(disease, input_data):
 
         input_df = pd.DataFrame([input_data])
 
-        # Match model feature order where available
         if hasattr(model, "feature_names_in_"):
 
             expected = list(model.feature_names_in_)
@@ -411,9 +402,9 @@ def make_prediction(disease, input_data):
 
 if st.session_state.page == "Home":
 
+    # Corrected homepage hero section
     st.markdown("""
     <div class="hero-container">
-
         <div class="hero-label">
             ✧ &nbsp; AI-POWERED HEALTHCARE
         </div>
@@ -434,7 +425,6 @@ if st.session_state.page == "Home":
             clinical information using machine learning to
             support early disease risk assessment.
         </div>
-
     </div>
     """, unsafe_allow_html=True)
 
@@ -577,14 +567,14 @@ if st.session_state.page == "Home":
         ("▤", "Clinical Measurements",
          "Enter structured health information through guided forms."),
 
-        ("⌕", "Model Explainability",
-         "Explore how explainable AI can help interpret model behaviour."),
-
         ("◎", "Simple Navigation",
          "Move between the homepage, assessments and platform information."),
 
         ("▣", "Prediction Results",
-         "Review the output generated from the submitted information.")
+         "Review the output generated from the submitted information."),
+
+        ("⌕", "Academic Research",
+         "Explore the application of supervised machine learning in healthcare.")
     ]
 
     for row in range(2):
@@ -1085,9 +1075,7 @@ elif st.session_state.page == "About":
 
     st.markdown("""
     <div class="info-card">
-
         <h4>Our Purpose</h4>
-
         <p>
         AI-Powered Early Disease Prediction is a healthcare-focused
         machine learning platform designed to explore how clinical
@@ -1096,7 +1084,6 @@ elif st.session_state.page == "About":
         The platform brings together separate prediction models
         for diabetes, heart disease, kidney disease and liver disease.
         </p>
-
     </div>
     """, unsafe_allow_html=True)
 
